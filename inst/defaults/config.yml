@@ -1,0 +1,76 @@
+# neighborDir configuration file
+# Edit this file to configure your community directory.
+
+# --- Required ---
+google_sheet_url: "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=sharing"
+year_range: "2025-2026"
+org_name: "Battery Park"
+
+# --- Organization identity ---
+directory_title: "Battery Park Community Directory"
+contact_email: "BPCADirectory@gmail.com"
+
+# --- Title page ---
+title_page:
+  subtitle: ~                       # e.g., "Centennial Edition" -- use ~ for none
+  cover_image: "images/Welcome_2.jpg"  # Relative to project dir; use ~ for none
+  footer_text: ~                    # Auto-generated from contact_email if null
+
+# --- Board members ---
+board:
+  officers:
+    - title: "President"
+      name: "First Last"
+    - title: "Vice President"
+      name: "First Last"
+    - title: "Secretary"
+      name: "First Last"
+    - title: "Treasurer"
+      name: "First Last"
+    - title: "Legal Counsel"
+      name: "First Last"
+    - title: "Past President"
+      name: "First Last"
+  directors:
+    - "First Last"
+    - "First Last"
+    - "First Last"
+    - "First Last"
+  members_at_large:
+    - "First Last"
+    - "First Last"
+    - "First Last"
+  committee_chairs:
+    - committee: "House"
+      chair: "First Last"
+    - committee: "Tennis"
+      chair: "First Last"
+    - committee: "Grounds and Landscaping"
+      chair: "First Last"
+    - committee: "Social"
+      chair: "First Last"
+  caretaker_info: "Please email bpca.reservations@gmail.com or call the caretakers at 301-652-9630 with questions. Reservations can be made on the community website www.batteryparkmd.org."
+
+# --- Section overrides ---
+# null (~): use the package default .tex file
+# false:    omit the section entirely from the PDF
+# "path":   use your own .tex file (relative to project dir)
+sections:
+  community_map: ~
+  about: ~
+  history: ~
+  community_house: ~
+  tennis: ~
+  parking: ~
+  helpful_numbers: ~
+  bylaws: ~
+
+# --- Output ---
+output:
+  filename: "Directory_2025.pdf"
+  keep_tex: false
+
+# --- Column mappings (advanced -- usually leave as defaults) ---
+columns:
+  last_names: ["LastName1", "LastName2", "LastName3", "LastName4"]
+  first_names: ["FirstName1", "FirstName2", "FirstName3", "FirstName4"]

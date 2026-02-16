@@ -1,0 +1,25 @@
+Package: neighborDir
+Title: Generate Community Directory PDFs from Google Sheets Data
+Version: 0.1.0
+Authors@R: person("Andy", "Hasselwander", email = "ahasselwander@gmail.com",
+                   role = c("aut", "cre"))
+Description: Fetches resident data from a Google Sheet and produces a
+    typeset community directory PDF using R Markdown and LaTeX. Supports
+    yearly configuration via YAML, overridable static content sections
+    (bylaws, history, board members, house rules), and customizable
+    cover pages. Originally built for the Battery Park Citizens' Association.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.0
+Depends:
+    R (>= 4.1.0)
+Imports:
+    gsheet,
+    yaml,
+    rmarkdown
+Suggests:
+    testthat (>= 3.0.0),
+    knitr
+Config/testthat/edition: 3
+SystemRequirements: pandoc (>= 2.0), LaTeX distribution (e.g., tinytex)

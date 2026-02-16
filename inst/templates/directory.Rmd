@@ -1,0 +1,172 @@
+---
+title: "Community Directory"
+output:
+    pdf_document:
+        pandoc_args: ["--from=markdown+raw_tex"]
+        template: notitle.tex
+        keep_tex: false
+header-includes:
+   - \usepackage{multicol}
+   - \usepackage{fancyhdr}
+   - \usepackage{color}
+   - \usepackage{underscore}
+   - \usepackage[english]{babel}
+   - \usepackage{titlesec}
+   - \titleformat*{\section}{\Huge\bfseries}
+   - \titleformat*{\subsection}{\Large\bfseries}
+   - \usepackage{graphicx}
+   - \usepackage{tabu}
+   - \usepackage{geometry}
+   - \geometry{letterpaper, portrait, margin=1in}
+   - \usepackage{xcolor}
+   - \usepackage{setspace}
+   - \usepackage{afterpage}
+   - \usepackage{hyperref}
+   - \usepackage{bookmark}
+params:
+  config: !r list()
+  directory_data: !r list()
+  project_dir: "."
+  keep_tex: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, results = "asis",
+                      cache = FALSE, message = FALSE, warning = FALSE)
+config <- params$config
+dd <- params$directory_data
+
+include_section <- function(section_name) {
+  path <- neighborDir:::resolve_section_path(section_name, config, params$project_dir)
+  if (is.null(path)) return(invisible(NULL))
+  cat(readLines(path, warn = FALSE), sep = "\n")
+}
+```
+
+\pagestyle{fancy}
+\fontsize{11}{14}
+\fontfamily{pbk}
+\hypersetup{%
+pdfborder = {0 0 0}, colorlinks, citecolor=red, filecolor=Darkgreen, linkcolor=blue, urlcolor=cyan!50!black!90}
+
+```{r title-page}
+cat(neighborDir:::generate_title_page_latex(config))
+```
+
+```{r header-footer}
+cat(paste0(
+  "\\fancyhf{}\n",
+  "\\rhead{", config$org_name, " Directory ", config$year_range, "}\n",
+  "\\rfoot{Page \\thepage}\n"
+))
+```
+
+\pagebreak
+
+\newpage
+\thispagestyle{empty}
+\mbox{}
+
+\pagebreak
+
+\setcounter{tocdepth}{1}
+
+\tableofcontents
+
+\pagebreak
+
+```{r board}
+if (is.character(config$sections$board) && nchar(config$sections$board) > 0) {
+  include_section("board")
+} else if (!identical(config$sections$board, FALSE)) {
+  cat(neighborDir:::generate_board_latex(config))
+}
+```
+
+```{r community-map}
+include_section("community_map")
+```
+
+```{r about}
+include_section("about")
+```
+
+```{r history}
+include_section("history")
+```
+
+```{r community-house}
+include_section("community_house")
+```
+
+```{r tennis}
+include_section("tennis")
+```
+
+```{r parking}
+include_section("parking")
+```
+
+```{r helpful-numbers}
+include_section("helpful_numbers")
+```
+
+```{r bylaws}
+include_section("bylaws")
+```
+
+\cleardoublepage\phantomsection
+
+```{r directory-header}
+cat(paste0("\\section{Alphabetical List of ", config$org_name, " Residents by Last Name}\n"))
+```
+
+\begin{multicols}{2}
+
+```{r directory-entries, dev="pdf", out.extra=''}
+for (i in seq_along(dd$directory_entries)) {
+  cat(" \\begin{samepage}")
+  cat(dd$directory_entries[i])
+  cat(" \\newline ")
+  cat(" \\par ")
+  cat(" \\end{samepage} ")
+}
+```
+
+\end{multicols}
+
+\pagebreak
+
+\cleardoublepage\phantomsection
+\section{Street Name Index}
+
+\begin{multicols}{3}
+
+```{r street-index, dev="pdf", out.extra=''}
+for (i in seq_along(dd$street_entries)) {
+  cat(dd$street_entries[i])
+  cat(" \\par ")
+}
+```
+
+\end{multicols}
+
+```{r business-directory, eval=length(dd$business_entries) > 0}
+cat("\\pagebreak\n")
+cat("\\cleardoublepage\\phantomsection\n")
+cat("\\section{Business Directory}\n")
+cat("\\begin{multicols}{2}\n")
+for (i in seq_along(dd$business_entries)) {
+  cat(" \\begin{samepage}")
+  cat(dd$business_entries[i])
+  cat(" \\par ")
+  cat(" \\end{samepage} ")
+}
+cat("\\end{multicols}\n")
+```
+
+\newpage
+
+\
+
+\newpage
